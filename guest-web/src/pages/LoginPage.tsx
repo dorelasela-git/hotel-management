@@ -1,16 +1,17 @@
-import type { FormEvent } from 'react'
-import './LoginPage.css'
+import type { FormEvent } from "react";
+import "./style/LoginPage.css";
 
 export function LoginPage() {
-  // UI only: submission and authentication are wired up later.
+  // Dummy login: no credential check yet, it only opens the dashboard.
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-  }
+    event.preventDefault();
+    window.location.hash = "dashboard";
+  };
 
   return (
     <div className="login-page">
       <header className="login-header">
-        <span className="login-brand">Hotel Booking</span>
+        <span className="login-brand">MiaMar Hotel</span>
       </header>
 
       <main className="login-main">
@@ -56,5 +57,5 @@ export function LoginPage() {
         </section>
       </main>
     </div>
-  )
+  );
 }
