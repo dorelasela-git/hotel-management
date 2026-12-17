@@ -1,0 +1,63 @@
+.reservations-page {
+  min-height: 100vh;
+  background: #f5f6f8;
+  color: #1f2933;
+}
+
+.reservations-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.reservations-title {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.reservations-subtitle {
+  margin: -1rem 0 0;
+  color: #616e7c;
+}
+
+.reservations-card {
+  background: #ffffff;
+  border: 1px solid #e4e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.reservations-card-title {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+
+.reservations-empty {
+  margin: 0;
+  color: #616e7c;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.search-form input {
+  width: 100%;
+}
+
+.search-submit {
+  margin-top: 0;
+  height: 42px;
+}
+
+.reservations-section-title {
+  margin: 0 0 1rem;
+  font-size: 1.375rem;
+}
