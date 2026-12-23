@@ -1,11 +1,36 @@
+import { useState } from "react";
 import type { FormEvent } from "react";
+import { apiClient } from "../api/client";
+import { saveCurrentUser } from "../auth/session";
+import type { AuthUser } from "../auth/session";
 import "./style/LoginPage.css";
 
 export function LoginPage() {
-  // Dummy login: no credential check yet, it only opens the dashboard.
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    window.location.hash = "dashboard";
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const email = String(formData.get("email") ?? "").trim();
+    const password = String(formData.get("password") ?? "");
+
+    setError(null);
+    setSubmitting(true);
+    try {
+      const user = await apiClient.post<AuthUser>("/auth/login", { email, password });
+      saveCurrentUser(user);
+      window.location.hash = "dashboard";
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message.includes("401")
+          ? "Invalid email or password."
+          : "Could not reach the server. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -46,9 +71,15 @@ export function LoginPage() {
               />
             </div>
 
-            <button type="submit" className="btn-primary">
-              Log in
+            <button type="submit" className="btn-primary" disabled={submitting}>
+              {submitting ? "Logging in..." : "Log in"}
             </button>
+
+            {error && (
+              <p className="form-notice" role="alert">
+                {error}
+              </p>
+            )}
           </form>
 
           <p className="login-footer">

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { apiClient } from "../api/client";
 import "./style/LoginPage.css";
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -17,6 +18,7 @@ export function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [errors, setErrors] = useState<RegisterErrors>({});
   const [notice, setNotice] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const validate = (): RegisterErrors => {
     const result: RegisterErrors = {};
@@ -32,7 +34,7 @@ export function RegisterPage() {
     return result;
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const result = validate();
     setErrors(result);
@@ -40,10 +42,26 @@ export function RegisterPage() {
     if (Object.keys(result).length > 0) {
       return;
     }
-    // Backend registration and email verification are not connected yet.
-    setNotice(
-      "Your details are valid. Account creation will be available once the server is connected.",
-    );
+
+    setSubmitting(true);
+    try {
+      await apiClient.post("/auth/register", {
+        email: email.trim(),
+        password,
+      });
+      window.location.hash = "login";
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "";
+      if (message.includes("409")) {
+        setErrors({ email: "An account with this email already exists." });
+      } else if (message.includes("400")) {
+        setNotice("Please check the details and try again.");
+      } else {
+        setNotice("Could not reach the server. Please try again.");
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -145,8 +163,8 @@ export function RegisterPage() {
               )}
             </div>
 
-            <button type="submit" className="btn-primary">
-              Create account
+            <button type="submit" className="btn-primary" disabled={submitting}>
+              {submitting ? "Creating account..." : "Create account"}
             </button>
 
             {notice && (
