@@ -32,8 +32,18 @@
   font-size: 1.125rem;
 }
 
-.room-card-body p {
+.room-facts {
+  list-style: none;
   margin: 0;
+  padding: 0;
   color: #616e7c;
   font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.room-status {
+  margin: 0;
+  color: #616e7c;
 }

@@ -1,3 +1,4 @@
+import { clearCurrentUser } from '../auth/session'
 import './Navbar.css'
 
 export type NavItem = 'dashboard' | 'reservations' | 'profile'
@@ -17,8 +18,8 @@ export function Navbar({ active }: NavbarProps) {
   return (
     <nav className="navbar" aria-label="Main navigation">
       <div className="navbar-inner">
-        <a href="#dashboard" className="navbar-brand">
-          MiaMar Hotel
+        <a href="#dashboard" className="navbar-brand" aria-label="MiaMar Hotel home">
+          <img src="/images/miamar-logo.png" alt="MiaMar Hotel" className="navbar-logo" />
         </a>
 
         <ul className="navbar-links">
@@ -38,7 +39,7 @@ export function Navbar({ active }: NavbarProps) {
           })}
         </ul>
 
-        <a href="#login" className="navbar-logout">
+        <a href="#login" className="navbar-logout" onClick={clearCurrentUser}>
           Log out
         </a>
       </div>
