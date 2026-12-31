@@ -13,6 +13,11 @@ from datetime import datetime
 from decimal import Decimal
 from werkzeug.security import generate_password_hash, check_password_hash
 
+try:
+    from homepage_bac import homepage_bp
+except ImportError:
+    from api.homepage_bac import homepage_bp
+
 load_dotenv()
 
 app = Flask(__name__)
@@ -20,6 +25,7 @@ app = Flask(__name__)
 # Configure CORS
 cors_origins = os.getenv('CORS_ORIGINS', 'http://localhost:5173,http://localhost:3000').split(',')
 CORS(app, resources={r"/*": {"origins": cors_origins}})
+app.register_blueprint(homepage_bp)
 
 # Database configuration
 def get_db_config(database_name=None):
